@@ -1,0 +1,238 @@
+/* ===================== */
+/* GLOBAL */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: rgb(255, 0, 0);
+  overflow-x: hidden;
+}
+
+/* ===================== */
+/* HEADER FULL SCREEN */
+header {
+  height: 150vh; /* ocupa toda la pantalla */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra verticalmente */
+  padding: 0 30px;
+  position: relative;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.hero-big-img {
+  position: absolute;
+  left: 0;   /* ← antes era right */
+  top: 0;
+  height: 100%;
+  width: 60%;
+  object-fit: cover;
+}
+
+/* HERO ROW: HUGO + SCROLL BUTTON */
+.hero-row {
+  display: flex;
+  align-items: center; /* centra verticalmente */
+  gap: 20px; /* espacio entre HUGO y botón */
+  width: 100%;
+  margin-left: 50px; /* mueve toda la fila un poco a la derecha */
+  margin-bottom: 20px; /* opcional, espacio debajo */
+}
+
+.hero-row {
+  position: relative;
+  z-index: 2; /* texto encima de la imagen */
+}
+
+.hero-title {
+  font-size: clamp(4rem, 10vw, 9rem);
+  color: rgb(255, 0, 0);
+  text-align: left;
+  margin: 0;
+  flex-shrink: 0; /* evita que se encoja */
+}
+
+.hero-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.scroll-btn {
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  padding: 6px 12px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: rgb(255, 0, 0);
+  text-transform: uppercase;
+}
+
+/* ===================== */
+/* NAV LATERAL */
+.home-nav {
+  position: fixed;
+  top: 20%;
+  right: 30px;
+  display: flex !important; /* important per sobreescriure media queries */
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  opacity: 1;
+  visibility: visible;
+  z-index: 1000;
+}
+
+.home-nav.hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.home-nav a {
+  text-decoration: none;
+  color: rgb(0, 0, 0);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===================== */
+/* CONTENIDO */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* dues columnes: esquerra/dreta */
+  gap: 40px 20px; /* vertical | horitzontal */
+  padding: 20px;
+}
+
+.grid-item.left {
+  justify-self: start; /* alineació esquerra */
+  text-align: left;
+}
+
+.grid-item.right {
+  justify-self: end; /* alineació dreta */
+  text-align: right;
+}
+
+footer {
+  padding: 15px;
+  text-align: center;
+}
+
+.toggle {
+  cursor: pointer;
+  margin: 50px 0 0px 0;
+  color: rgb(0, 0, 0);
+}
+
+.detalle {
+  display: none;
+  margin-bottom: 30px;
+}
+
+/* ===================== */
+/* RESPONSIVE TABLET */
+@media (max-width: 900px) {
+
+  header {
+    padding: 0 20px;
+  }
+
+  .hero-row {
+    flex-direction: column; /* HUGO arriba, botón debajo */
+    align-items: flex-start;
+    gap: 10px;
+    margin-left: 20px; /* menos margen en tablet */
+  }
+
+  .hero-img {
+  width: 100px;
+  height: 100px;
+}
+
+  .hero-title {
+    font-size: clamp(3rem, 12vw, 6rem);
+  }
+
+  .scroll-btn {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .grid-item.left,
+  .grid-item.right {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .home-nav {
+    right: 15px;
+    gap: 15px;
+  }
+}
+
+/* ===================== */
+/* RESPONSIVE MÓVIL */
+@media (max-width: 600px) {
+
+  header {
+    height: 100vh; /* pantalla completa */
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .hero-big-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .hero-row {
+    position: relative;
+    z-index: 2; /* texto encima de la foto */
+    margin-left: 20px;
+    margin-top: 60px; /* mueve Hugo un poco más abajo */
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 15vw, 4rem);
+    color: rgb(255, 0, 0); /* para que se vea sobre la foto */
+  }
+
+  .scroll-btn {
+    font-size: 0.8rem;
+    color: rgb(255, 0, 0);
+    margin-top: 10px;
+  }
+
+  main {
+    padding: 15px;
+    gap: 25px;
+  }
+
+  /* CAMBIO: navegador lateral en rojo y más arriba */
+  .home-nav {
+    top: 7%; /* antes era 20% */
+  }
+
+  .home-nav a {
+    color: rgb(255, 0, 0); /* rojo */
+  }
+
+}
